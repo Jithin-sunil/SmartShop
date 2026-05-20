@@ -1,0 +1,386 @@
+<!DOCTYPE HTML>
+
+<html>
+
+<head>
+<meta charset="utf-8"/>
+<title>Product Review & Rating</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<style>
+
+body{
+background:#f4f6fb;
+font-family:'Segoe UI',sans-serif;
+}
+
+.rating-wrapper{
+max-width:1000px;
+margin:auto;
+margin-top:40px;
+}
+
+/* CARD STYLE */
+
+.rating-card{
+border:none;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+/* HEADER */
+
+.rating-card-header{
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-weight:600;
+border-bottom:1px solid #eee;
+padding:15px;
+}
+
+/* HOME BUTTON */
+
+.rating-home-btn{
+text-decoration:none;
+color:#4361ee;
+font-size:14px;
+}
+
+.rating-home-btn:hover{
+text-decoration:none;
+}
+
+/* STAR STYLE */
+
+.star-light{
+color:#e4e4e4;
+}
+
+.rating-star{
+font-size:18px;
+}
+
+/* PROGRESS */
+
+.progress{
+height:10px;
+border-radius:20px;
+}
+
+/* REVIEW USER */
+
+.review-user{
+display:flex;
+align-items:center;
+}
+
+.review-avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#4361ee;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+margin-right:10px;
+}
+
+/* REVIEW CARD */
+
+.review-card{
+border:none;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.06);
+margin-bottom:15px;
+}
+
+.review-text{
+font-size:14px;
+color:#444;
+margin-top:6px;
+}
+
+/* ANIMATION */
+
+.rating-card{
+animation:fadeRating .4s ease;
+}
+
+@keyframes fadeRating{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.progress-label-left{
+float:left;
+margin-right:0.5em;
+}
+
+.progress-label-right{
+float:right;
+}
+
+</style>
+
+</head>
+
+<body onload="starrating()">
+
+<div class="container rating-wrapper">
+
+<div class="card rating-card">
+
+<div class="rating-card-header">
+
+<span>Rating Box</span>
+
+<a href="{% url 'User:Homepage' %}" class="rating-home-btn">
+<i class="fa fa-home"></i> Home
+</a>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<!-- LEFT SIDE -->
+
+<div class="col-md-4 text-center">
+
+<h1 class="text-warning">
+
+{% if avg %} <b id="average_rating">{{avg}}</b>
+{% else %} <b id="average_rating">0</b>
+{% endif %}
+
+/ 5
+
+</h1>
+
+<div>
+
+{% for k in ar %}
+
+{% if k <= avg %} <i class="fas fa-star text-warning rating-star"></i>
+{% else %} <i class="fas fa-star star-light rating-star"></i>
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+<h5 class="mt-2">
+<span id="total_review">{{count}}</span> Reviews
+</h5>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-md-8">
+
+<p>
+
+<div class="progress-label-left">
+<b>5</b> <i class="fas fa-star text-warning"></i>
+</div>
+
+<div class="progress-label-right">
+(<span id="total_five_star_review">0</span>)
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" id="five_star_progress"></div>
+</div>
+
+</p>
+
+<p>
+
+<div class="progress-label-left">
+<b>4</b> <i class="fas fa-star text-warning"></i>
+</div>
+
+<div class="progress-label-right">
+(<span id="total_four_star_review">0</span>)
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" id="four_star_progress"></div>
+</div>
+
+</p>
+
+<p>
+
+<div class="progress-label-left">
+<b>3</b> <i class="fas fa-star text-warning"></i>
+</div>
+
+<div class="progress-label-right">
+(<span id="total_three_star_review">0</span>)
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" id="three_star_progress"></div>
+</div>
+
+</p>
+
+<p>
+
+<div class="progress-label-left">
+<b>2</b> <i class="fas fa-star text-warning"></i>
+</div>
+
+<div class="progress-label-right">
+(<span id="total_two_star_review">0</span>)
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" id="two_star_progress"></div>
+</div>
+
+</p>
+
+<p>
+
+<div class="progress-label-left">
+<b>1</b> <i class="fas fa-star text-warning"></i>
+</div>
+
+<div class="progress-label-right">
+(<span id="total_one_star_review">0</span>)
+</div>
+
+<div class="progress">
+<div class="progress-bar bg-warning" id="one_star_progress"></div>
+</div>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- REVIEW LIST -->
+
+<div id="review_content">
+
+{% if data %}
+
+{% for i in data %}
+
+<div class="card review-card">
+
+<div class="card-header">
+
+<div class="review-user">
+
+<div class="review-avatar">
+{{i.user.user_name|slice:":1"}}
+</div>
+
+{{i.user.user_name}}
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<div>
+
+{% for j in ar %}
+
+{% if j <= i.rating_data %} <i class="fas fa-star text-warning"></i>
+{% else %} <i class="fas fa-star star-light"></i>
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+<div class="review-text">
+
+{{i.user_review}}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+</div>
+
+<script>
+
+function starrating(){
+
+var pdt = document.getElementById("txt_lid") ? document.getElementById("txt_lid").value : "";
+
+var ur = "{% url 'User:starrating' %}"
+
+$.ajax({
+
+url:ur,
+
+data:{pdt:pdt},
+
+success:function(data){
+
+$('#total_five_star_review').text(data.five);
+$('#total_four_star_review').text(data.four);
+$('#total_three_star_review').text(data.three);
+$('#total_two_star_review').text(data.two);
+$('#total_one_star_review').text(data.one);
+
+if(data.total_review > 0){
+
+$('#five_star_progress').css('width',(data.five/data.total_review)*100+'%');
+$('#four_star_progress').css('width',(data.four/data.total_review)*100+'%');
+$('#three_star_progress').css('width',(data.three/data.total_review)*100+'%');
+$('#two_star_progress').css('width',(data.two/data.total_review)*100+'%');
+$('#one_star_progress').css('width',(data.one/data.total_review)*100+'%');
+
+}
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

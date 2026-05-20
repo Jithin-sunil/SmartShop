@@ -1,0 +1,220 @@
+{% extends 'Shop/Head.html' %}
+{% block content %}
+
+<style>
+
+/* Page wrapper */
+.ep-wrapper{
+    min-height:70vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* Card */
+.ep-card{
+    width:480px;
+    background:white;
+    border-radius:16px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    animation:epFade 0.6s ease;
+}
+
+/* Title */
+.ep-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+/* Form group */
+.ep-group{
+    position:relative;
+    margin-bottom:20px;
+}
+
+/* Input */
+.ep-input{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:14px;
+    transition:.3s;
+}
+
+/* Focus */
+.ep-input:focus{
+    border-color:#ff7b7b;
+    box-shadow:0 0 8px rgba(255,123,123,0.3);
+    outline:none;
+}
+
+/* Icon */
+.ep-icon{
+    position:absolute;
+    left:15px;
+    top:13px;
+    color:#999;
+}
+
+/* Label */
+.ep-label{
+    position:absolute;
+    left:45px;
+    top:13px;
+    font-size:13px;
+    color:#999;
+    pointer-events:none;
+    transition:.3s;
+}
+
+/* Floating label */
+.ep-input:focus + .ep-label,
+.ep-input:not(:placeholder-shown) + .ep-label{
+    top:-8px;
+    left:38px;
+    background:white;
+    padding:0 6px;
+    font-size:11px;
+    color:#ff7b7b;
+}
+
+/* Button area */
+.ep-btn-area{
+    text-align:center;
+    margin-top:25px;
+}
+
+/* Button */
+.ep-btn{
+    background:#ff7b7b;
+    color:white;
+    padding:10px 25px;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.ep-btn:hover{
+    background:#ff5252;
+    transform:translateY(-2px);
+}
+
+/* Animation */
+@keyframes epFade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+
+<div class="ep-wrapper">
+
+<form action="" method="post">
+{% csrf_token %}
+
+<div class="ep-card">
+
+<div class="ep-title">
+<i class="fa-solid fa-user-pen"></i> Edit Profile
+</div>
+
+<!-- Name -->
+<div class="ep-group">
+<i class="fa-solid fa-user ep-icon"></i>
+
+<input
+type="text"
+name="txt_name"
+class="ep-input"
+value="{{shop.shop_name}}"
+placeholder=" "
+pattern="^[A-Z]+[a-zA-Z ]*$"
+required>
+
+<label class="ep-label">Name</label>
+</div>
+
+<!-- Email -->
+<div class="ep-group">
+<i class="fa-solid fa-envelope ep-icon"></i>
+
+<input
+type="email"
+name="txt_email"
+class="ep-input"
+value="{{shop.shop_email}}"
+placeholder=" "
+required>
+
+<label class="ep-label">Email</label>
+</div>
+
+<!-- Contact -->
+<div class="ep-group">
+<i class="fa-solid fa-phone ep-icon"></i>
+
+<input
+type="text"
+name="txt_contact"
+class="ep-input"
+value="{{shop.shop_contact}}"
+placeholder=" "
+pattern="[6-9]{1}[0-9]{9}"
+maxlength="10"
+required>
+
+<label class="ep-label">Contact</label>
+</div>
+
+<!-- Address -->
+<div class="ep-group">
+<i class="fa-solid fa-location-dot ep-icon"></i>
+
+<input
+type="text"
+name="txt_address"
+class="ep-input"
+value="{{shop.shop_address}}"
+placeholder=" "
+required>
+
+<label class="ep-label">Address</label>
+</div>
+
+<div class="ep-btn-area">
+
+<button type="submit" class="ep-btn">
+<i class="fa-solid fa-floppy-disk"></i> Update Profile
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+{% if msg %}
+<script>
+alert("{{msg}}")
+window.location="{% url 'Shop:MyProfile' %}"
+</script>
+{% endif %}
+
+{% endblock %}
